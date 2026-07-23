@@ -1,1 +1,347 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodExpress - Online Food Delivery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+}
+
+header{
+    background:#ff5722;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    background:#ff5722;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.hero button:hover{
+    background:#e64a19;
+}
+
+.menu{
+    padding:60px 8%;
+}
+
+.menu h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:20px;
+}
+
+.card-body h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#ff5722;
+    font-size:22px;
+    margin:15px 0;
+}
+
+.card button{
+    width:100%;
+    background:#ff5722;
+    color:white;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.card button:hover{
+    background:#e64a19;
+}
+.features{
+    padding:60px 8%;
+    background:white;
+}
+
+.features h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:#fff8f5;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.feature h3{
+    color:#ff5722;
+    margin-bottom:10px;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+nav ul{
+    flex-direction:column;
+    margin-top:15px;
+    text-align:center;
+}
+
+nav ul li{
+    margin:10px 0;
+}
+
+.hero h1{
+    font-size:36px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🍔 FoodExpress</div>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Menu</a></li>
+<li><a href="#">Offers</a></li>
+<li><a href="#">Cart</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>Delicious Food Delivered To Your Door</h1>
+
+<p>Fresh meals from your favorite restaurants in just a few clicks.</p>
+
+<button onclick="alert('Welcome to FoodExpress!')">
+Order Now
+</button>
+
+</div>
+
+</section>
+
+<section class="menu">
+
+<h2>Popular Dishes</h2>
+
+<div class="cards">
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Burger">
+    <div class="card-body">
+        <h3>Cheese Burger</h3>
+        <p>Juicy grilled burger with cheese and fresh vegetables.</p>
+        <div class="price">₹199</div>
+        <button onclick="addToCart('Cheese Burger')">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="Pizza">
+    <div class="card-body">
+        <h3>Margherita Pizza</h3>
+        <p>Freshly baked pizza topped with mozzarella cheese.</p>
+        <div class="price">₹349</div>
+        <button onclick="addToCart('Pizza')">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1604908176997-4319b4fe6d94?auto=format&fit=crop&w=800&q=80" alt="Biryani">
+    <div class="card-body">
+        <h3>Hyderabadi Biryani</h3>
+        <p>Authentic dum biryani served with raita.</p>
+        <div class="price">₹299</div>
+        <button onclick="addToCart('Biryani')">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="Fries">
+    <div class="card-body">
+        <h3>French Fries</h3>
+        <p>Crispy golden fries served with tomato ketchup.</p>
+        <div class="price">₹149</div>
+        <button onclick="addToCart('French Fries')">Add to Cart</button>
+    </div>
+</div>
+
+</div>
+
+</section>
+<section class="features">
+
+<h2>Why Choose FoodExpress?</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+    <h3>🚀 Fast Delivery</h3>
+    <p>Get your favorite meals delivered in under 30 minutes.</p>
+</div>
+
+<div class="feature">
+    <h3>🍽️ Fresh & Hygienic</h3>
+    <p>Prepared by trusted restaurants using fresh ingredients.</p>
+</div>
+
+<div class="feature">
+    <h3>💳 Secure Payments</h3>
+    <p>Pay using UPI, Debit/Credit Cards or Cash on Delivery.</p>
+</div>
+
+<div class="feature">
+    <h3>⭐ Top Rated Restaurants</h3>
+    <p>Choose from hundreds of highly rated restaurants near you.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+    <h2>🍔 FoodExpress</h2>
+    <p>Delivering Happiness, One Meal at a Time.</p>
+    <br>
+    <p>&copy; 2026 FoodExpress. All Rights Reserved.</p>
+</footer>
+<script>
+
+function addToCart(item){
+    alert(item + " has been added to your cart!");
+}
+
+</script>
+
+</body>
+</html>
